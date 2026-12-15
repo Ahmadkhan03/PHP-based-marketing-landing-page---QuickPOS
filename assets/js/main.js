@@ -40,4 +40,13 @@
         onScroll();
     }
 
+    // Pricing CTA: jump to Contact with the chosen plan in the message box.
+    var message = document.getElementById('message');
+    document.querySelectorAll('[data-plan]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            if (message && message.value.trim() === '') {
+                message.value = 'Hi, I\'m interested in the ' + button.dataset.plan + ' plan for my shop.';
+            }
+        });
+    });
 })();
