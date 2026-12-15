@@ -32,6 +32,8 @@ function validate_contact(array $input): array
         $errors['name'] = 'Please enter your name.';
     } elseif (text_length($name) > CONTACT_NAME_MAX) {
         $errors['name'] = 'Name must be ' . CONTACT_NAME_MAX . ' characters or fewer.';
+    } elseif (preg_match('/[\x00-\x1F\x7F]/', $name) === 1) {
+        $errors['name'] = 'Name must be on a single line.';
     }
 
     if ($email === '') {
