@@ -1,0 +1,86 @@
+"Issue ID","Work type","Summary","Description","Priority","Story point estimate","Parent"
+"E1","Epic","Navigation & Header","Sticky header with QuickPOS brand, Features/Pricing/Contact links, Sign Up CTA and mobile menu.","Medium","",""
+"E2","Epic","Hero","Hero section with headline, subheading, Get Started CTA and POS product mockup.","Medium","",""
+"E3","Epic","Features","Four POS feature cards with icons and short descriptions.","Medium","",""
+"E4","Epic","Pricing","Basic, Pro and Enterprise plans with prices, features and CTAs. No payment processing.","Medium","",""
+"E5","Epic","Contact","PHP contact form with server-side validation, error messages and a thank-you page.","Medium","",""
+"E6","Epic","Footer","Footer with copyright notice, meaningful links and social-link placeholders.","Medium","",""
+"E7","Epic","Testing & CI","Automated contact-form tests, PHP syntax checks and the GitHub Actions CI pipeline.","Medium","",""
+"S1","Story","Brand and navigation","As a visitor, I want a clear header with links to each section so that I can jump to what interests me.
+
+h3. Acceptance criteria
+* The QuickPOS logo/brand shows at the top-left and links to the top of the page.
+* The Features, Pricing and Contact links scroll to their sections.
+* The Sign Up button scrolls to Pricing.
+* The header stays visible while scrolling.","High","3","E1"
+"S2","Story","Mobile navigation menu","As a mobile visitor, I want a menu button so that the navigation fits on a small screen.
+
+h3. Acceptance criteria
+* Below 760px the links collapse behind a menu button.
+* The button toggles aria-expanded and opens/closes the menu.
+* Choosing a link or pressing Escape closes the menu.","Medium","2","E1"
+"S3","Story","Hero message and Get Started CTA","As a shop owner, I want to understand what QuickPOS does within seconds so that I decide whether to read on.
+
+h3. Acceptance criteria
+* Shows a headline, a subheading and a primary Get Started button.
+* Get Started scrolls to Pricing; a secondary button scrolls to Features.","High","3","E2"
+"S4","Story","POS product mockup","As a visitor, I want to see what the POS looks like so that the product feels real.
+
+h3. Acceptance criteria
+* The hero shows a register screen with products, a cart and a total.
+* The mockup scales down on tablet and mobile with no horizontal scrolling.","Medium","5","E2"
+"S5","Story","Feature cards","As a shop owner, I want to see the key features so that I know whether QuickPOS fits my needs.
+
+h3. Acceptance criteria
+* Four cards: Inventory, Analytics, Customers, Integration.
+* Each card has an icon, a title and a short description.
+* 4 columns on desktop, 2 on tablet, 1 on mobile.","High","3","E3"
+"S6","Story","Pricing plans","As a buyer, I want to compare plans so that I can pick the right one.
+
+h3. Acceptance criteria
+* Basic, Pro and Enterprise are shown with price and feature list.
+* The Pro plan is visually highlighted as Most popular.
+* No payment processing.","High","3","E4"
+"S7","Story","Pricing plan CTAs","As a buyer, I want each plan's button to take me somewhere useful so that I can act on my choice.
+
+h3. Acceptance criteria
+* Each plan CTA scrolls to Contact.
+* The chosen plan's name is pre-filled in an empty message box.","Medium","2","E4"
+"S8","Story","Contact form","As a visitor, I want to send a message so that I can ask questions before buying.
+
+h3. Acceptance criteria
+* The form has Name, Email and Message fields and a submit button.
+* The form posts to contact.php using POST.","High","3","E5"
+"S9","Story","Server-side contact validation","As the business, I want submissions validated on the server so that we only receive usable messages.
+
+h3. Acceptance criteria
+* An empty name, empty email or empty message is rejected.
+* An invalid email format is rejected, using PHP filter_var.
+* Each error is shown next to its field, and the typed values are kept.
+* Validation logic lives in src/ContactValidator.php, separate from $_POST.","Highest","5","E5"
+"S10","Story","Thank-you page","As a visitor, I want confirmation after sending so that I know it worked.
+
+h3. Acceptance criteria
+* Valid input redirects to thank-you.php, which greets the visitor by name.
+* Opening thank-you.php directly redirects back to the form.","Medium","2","E5"
+"S11","Story","Footer links and socials","As a visitor, I want a footer with links so that I can navigate from the bottom of the page.
+
+h3. Acceptance criteria
+* Shows a copyright notice with the current year.
+* Has Product and Company link groups that go to page sections.
+* Has social-link placeholders with accessible labels.","Medium","2","E6"
+"S12","Story","Automated validation tests","As a developer, I want automated tests so that validation bugs are caught before merge.
+
+h3. Acceptance criteria
+* tests/ContactValidatorTest.php covers empty name, invalid email, empty message and valid input.
+* A failed assertion exits with code 1.","High","3","E7"
+"S13","Story","CI pipeline with GitHub Actions","As a team, we want CI on every push and PR so that main stays stable.
+
+h3. Acceptance criteria
+* .github/workflows/ci.yml runs on feature/bugfix pushes and on PRs to main.
+* Runs php -l on every .php file and then the tests; any failure fails the job.","High","3","E7"
+"T1","Task","Set up repository, README and .gitignore","Create the GitHub repository, add README.md with setup/run/test steps, and .gitignore.","Medium","","E7"
+"T2","Task","Connect GitHub repository to Jira","Install the GitHub for Jira app and connect the repository so branches, commits and PRs show on issues.","Medium","","E7"
+"T3","Subtask","Add CSRF token to the contact form","Generate a per-session token, include it in the form and check it in contact.php.","Medium","","S9"
+"T4","Subtask","Make the POS mockup responsive","Stack the cart under the products on small screens and keep the mockup within the viewport.","Medium","","S4"
+"T5","Subtask","Add PHP syntax check step to CI","Run php -l on every .php file in the workflow; any syntax error fails the job.","Medium","","S13"
