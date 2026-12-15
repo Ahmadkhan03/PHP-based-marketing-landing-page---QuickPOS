@@ -104,4 +104,38 @@ require __DIR__ . '/includes/layout-top.php';
     </div>
 </section>
 
+<!-- ============ PRICING ============ -->
+<section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">Pricing</p>
+            <h2 id="pricing-title">Simple plans, printed plainly</h2>
+            <p class="section-sub">Prices in PKR. Every plan starts with a 14-day free trial; switch or cancel any time.</p>
+        </div>
+        <div class="plan-grid">
+            <?php foreach ($content['plans'] as $plan): ?>
+                <article class="plan<?= $plan['featured'] ? ' plan-featured' : '' ?>">
+                    <?php if ($plan['featured']): ?>
+                        <span class="plan-badge">Most popular</span>
+                    <?php endif; ?>
+                    <h3><?= e($plan['name']) ?></h3>
+                    <p class="plan-tagline"><?= e($plan['tagline']) ?></p>
+                    <p class="plan-price">
+                        <?php if ($plan['period'] !== ''): ?><span class="cur">Rs</span><?php endif; ?>
+                        <span class="amount"><?= e($plan['price']) ?></span>
+                        <span class="period"><?= e($plan['period']) ?></span>
+                    </p>
+                    <ul class="plan-features">
+                        <?php foreach ($plan['features'] as $item): ?>
+                            <li><?= icon('check') ?><?= e($item) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <a class="btn <?= $plan['featured'] ? 'btn-primary' : 'btn-outline' ?> btn-block"
+                       href="#contact" data-plan="<?= e($plan['name']) ?>"><?= e($plan['cta']) ?></a>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
 <?php require __DIR__ . '/includes/layout-bottom.php'; ?>
