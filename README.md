@@ -13,7 +13,7 @@ This is a landing page, not a full POS application. There is no database, real e
 | Member | Rana M Ahmad, F22-8758 |
 | GitHub | [@Ahmadkhan03](https://github.com/Ahmadkhan03) |
 | Instructor | Ms. Maham Saleem |
-| Jira project | `<Jira project URL>` (key `QP`) |
+| Jira project | https://ahmadrajput125.atlassian.net/jira/software/projects/QP (key `QP`) |
 | Repository | https://github.com/Ahmadkhan03/PHP-based-marketing-landing-page---QuickPOS |
 
 ## Features
