@@ -8,7 +8,7 @@ This is a landing page, not a full POS application. There is no database, real e
 
 | | |
 |---|---|
-| Group ID | `<GROUP-ID>` |
+| Group ID | N/A (solo project) |
 | Group type | Solo (individual project) |
 | Member | Rana M Ahmad, F22-8758 |
 | GitHub | [@Ahmadkhan03](https://github.com/Ahmadkhan03) |
