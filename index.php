@@ -84,4 +84,24 @@ require __DIR__ . '/includes/layout-top.php';
     </div>
 </section>
 
+<!-- ============ FEATURES ============ -->
+<section class="section features" id="features" aria-labelledby="features-title">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">Features</p>
+            <h2 id="features-title">Everything behind the counter, on one screen</h2>
+            <p class="section-sub">Built with shop owners, so the things you do fifty times a day take one tap.</p>
+        </div>
+        <div class="feature-grid">
+            <?php foreach ($content['features'] as $i => $feature): ?>
+                <article class="feature-card">
+                    <span class="feature-icon fi-<?= $i + 1 ?>"><?= icon($feature['icon']) ?></span>
+                    <h3><?= e($feature['title']) ?></h3>
+                    <p><?= e($feature['text']) ?></p>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
 <?php require __DIR__ . '/includes/layout-bottom.php'; ?>
