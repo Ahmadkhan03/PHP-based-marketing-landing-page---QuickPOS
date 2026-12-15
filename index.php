@@ -4,8 +4,14 @@ declare(strict_types=1);
 
 require __DIR__ . '/src/helpers.php';
 require __DIR__ . '/src/icons.php';
+require __DIR__ . '/src/ContactValidator.php';
 
 $content = require __DIR__ . '/src/content.php';
+
+start_session();
+$errors = flash_pull('contact_errors', []);
+$old = flash_pull('contact_old', ['name' => '', 'email' => '', 'message' => '']);
+$token = csrf_token();
 
 $pageTitle = 'QuickPOS: Point of Sale for Modern Retail';
 
@@ -135,6 +141,73 @@ require __DIR__ . '/includes/layout-top.php';
                 </article>
             <?php endforeach; ?>
         </div>
+    </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="container contact-grid">
+        <div class="contact-copy">
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">Questions before you switch tills?</h2>
+            <p class="section-sub">Tell us about your shop and we'll reply within one working day.</p>
+            <ul class="contact-points">
+                <li><?= icon('check') ?>Free help moving your product list</li>
+                <li><?= icon('check') ?>Hardware advice for your counter</li>
+                <li><?= icon('check') ?>Custom quotes for multi-branch stores</li>
+            </ul>
+        </div>
+
+        <form class="contact-form" action="contact.php" method="post" novalidate>
+            <?php if ($errors !== []): ?>
+                <div class="form-alert" role="alert">
+                    <strong>Please fix <?= count($errors) === 1 ? 'this' : 'these ' . count($errors) ?> to send your message:</strong>
+                    <ul>
+                        <?php foreach ($errors as $field => $message): ?>
+                            <?php if ($field === 'form'): ?>
+                                <li><?= e($message) ?></li>
+                            <?php else: ?>
+                                <li><a href="#<?= e($field) ?>"><?= e($message) ?></a></li>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+
+            <input type="hidden" name="csrf_token" value="<?= e($token) ?>">
+
+            <div class="field<?= isset($errors['name']) ? ' has-error' : '' ?>">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="<?= CONTACT_NAME_MAX ?>"
+                       value="<?= e($old['name'] ?? '') ?>"
+                       <?= isset($errors['name']) ? 'aria-invalid="true" aria-describedby="name-error"' : '' ?>>
+                <?php if (isset($errors['name'])): ?>
+                    <p class="field-error" id="name-error"><?= e($errors['name']) ?></p>
+                <?php endif; ?>
+            </div>
+
+            <div class="field<?= isset($errors['email']) ? ' has-error' : '' ?>">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="<?= CONTACT_EMAIL_MAX ?>"
+                       value="<?= e($old['email'] ?? '') ?>"
+                       <?= isset($errors['email']) ? 'aria-invalid="true" aria-describedby="email-error"' : '' ?>>
+                <?php if (isset($errors['email'])): ?>
+                    <p class="field-error" id="email-error"><?= e($errors['email']) ?></p>
+                <?php endif; ?>
+            </div>
+
+            <div class="field<?= isset($errors['message']) ? ' has-error' : '' ?>">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" maxlength="<?= CONTACT_MESSAGE_MAX ?>"
+                          <?= isset($errors['message']) ? 'aria-invalid="true" aria-describedby="message-error"' : '' ?>><?= e($old['message'] ?? '') ?></textarea>
+                <?php if (isset($errors['message'])): ?>
+                    <p class="field-error" id="message-error"><?= e($errors['message']) ?></p>
+                <?php endif; ?>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Send message <?= icon('arrow') ?></button>
+            <p class="form-note">We only use your details to reply. No spam, ever.</p>
+        </form>
     </div>
 </section>
 
