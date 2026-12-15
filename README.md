@@ -9,10 +9,11 @@ This is a landing page, not a full POS application. There is no database, real e
 | | |
 |---|---|
 | Group ID | `<GROUP-ID>` |
-| Member 1 | Rana M Ahmad, F22-8758 |
-| Member 2 | `<Partner full name>`, `<Roll no>` |
+| Group type | Solo (individual project) |
+| Member | Rana M Ahmad, F22-8758 |
+| GitHub | [@Ahmadkhan03](https://github.com/Ahmadkhan03) |
 | Instructor | Ms. Maham Saleem |
-| Jira project | `<Jira project URL>` |
+| Jira project | `<Jira project URL>` (key `QP`) |
 | Repository | https://github.com/Ahmadkhan03/PHP-based-marketing-landing-page---QuickPOS |
 
 ## Features
@@ -106,4 +107,4 @@ Steps (on `ubuntu-latest`): check out the code, set up PHP 8.3, run `php -l` on 
 - Every change starts as a Jira issue, e.g. `QP-12`.
 - Branch from `main` with the key in the name: `feature/QP-12-contact-form` or `bugfix/QP-20-mobile-overflow`.
 - Put the key in every commit message: `QP-12: Add server-side email validation`.
-- Open a pull request to `main` with the key in the title. The other member reviews it, and it is merged only once CI passes.
+- Open a pull request to `main` with the key in the title. As this is a solo project, each PR gets a written self-review comment on GitHub before merging (as agreed with the instructor), and it is merged only once CI passes. Merge with "Create a merge commit".
