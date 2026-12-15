@@ -33,6 +33,54 @@ require __DIR__ . '/includes/layout-top.php';
             </ul>
         </div>
 
+        <div class="hero-visual" aria-label="QuickPOS register screen showing a cart and a printed receipt" role="img">
+            <div class="device">
+                <div class="device-screen">
+                    <div class="pos-top">
+                        <span class="pos-brand"><span class="dot"></span> QuickPOS · Till 01</span>
+                        <span class="pos-time">10:42</span>
+                    </div>
+                    <div class="pos-body">
+                        <div class="pos-products">
+                            <div class="pos-cats">
+                                <span class="on">All</span><span>Drinks</span><span>Bakery</span><span>Deli</span>
+                            </div>
+                            <div class="pos-tiles">
+                                <div class="tile t1"><span>Latte</span><b>450</b></div>
+                                <div class="tile t2"><span>Croissant</span><b>320</b></div>
+                                <div class="tile t3"><span>Iced tea</span><b>280</b></div>
+                                <div class="tile t4"><span>Sandwich</span><b>690</b></div>
+                                <div class="tile t5"><span>Muffin</span><b>250</b></div>
+                                <div class="tile t6"><span>Water</span><b>90</b></div>
+                            </div>
+                        </div>
+                        <div class="pos-cart">
+                            <p class="cart-title">Order #2031</p>
+                            <ul>
+                                <li><span>2 × Latte</span><b>900</b></li>
+                                <li><span>1 × Croissant</span><b>320</b></li>
+                                <li><span>1 × Sandwich</span><b>690</b></li>
+                            </ul>
+                            <div class="cart-total"><span>Total</span><b>Rs 1,910</b></div>
+                            <div class="cart-pay">Charge</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="receipt" aria-hidden="true">
+                <p class="r-head">QUICKPOS CAFE</p>
+                <p class="r-line"><span>Latte ×2</span><span>900</span></p>
+                <p class="r-line"><span>Croissant</span><span>320</span></p>
+                <p class="r-line"><span>Sandwich</span><span>690</span></p>
+                <p class="r-line r-total"><span>TOTAL</span><span>1,910</span></p>
+                <p class="r-foot">Thank you!</p>
+            </div>
+            <div class="stat-chip" aria-hidden="true">
+                <span class="chip-label">Today</span>
+                <span class="chip-value">Rs 84,250</span>
+                <span class="chip-up">▲ 12%</span>
+            </div>
+        </div>
     </div>
 </section>
 
