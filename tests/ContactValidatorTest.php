@@ -86,6 +86,10 @@ check('missing fields report three errors', !$r['valid'] && count($r['errors']) 
 $r = validate_contact(valid_input(['name' => ['x']]));
 check('array value for name is rejected', !$r['valid'] && isset($r['errors']['name']));
 
+// 12. A name with a line break is rejected (it must be a single line).
+$r = validate_contact(valid_input(['name' => "Ayesha\nKhan"]));
+check('name with a line break is rejected', !$r['valid'] && isset($r['errors']['name']));
+
 echo str_repeat('-', 40) . "\n";
 echo "{$passed} passed, {$failed} failed\n";
 
